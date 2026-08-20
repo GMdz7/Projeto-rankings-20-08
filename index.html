@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOIRÉ — Parfums</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f3f1;
+    color:#111;
+}
+
+header{
+    height:720px;
+    position:relative;
+    overflow:hidden;
+    color:white;
+    background:
+        linear-gradient(90deg,#050505 15%,#111111bb 48%,#00000022),
+        url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1800&q=90")
+        center/cover;
+}
+
+header:after{
+    content:"NOIRÉ";
+    position:absolute;
+    right:-80px;
+    bottom:-60px;
+    font-size:210px;
+    font-weight:1000;
+    letter-spacing:-15px;
+    color:#ffffff08;
+}
+
+nav{
+    position:absolute;
+    width:100%;
+    padding:30px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:5;
+}
+
+.logo{
+    font-size:24px;
+    letter-spacing:8px;
+    font-weight:bold;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:30px;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+nav a:hover{
+    opacity:.5;
+}
+
+.hero{
+    position:absolute;
+    left:7%;
+    top:50%;
+    transform:translateY(-50%);
+    max-width:720px;
+}
+
+.hero small{
+    letter-spacing:5px;
+    font-size:11px;
+}
+
+.hero h1{
+    margin:25px 0;
+    font-size:clamp(65px,10vw,145px);
+    line-height:.78;
+    letter-spacing:-9px;
+    font-weight:900;
+}
+
+.hero p{
+    max-width:500px;
+    color:#ddd;
+    line-height:1.7;
+    font-size:16px;
+}
+
+.hero button{
+    margin-top:25px;
+    padding:16px 30px;
+    border:1px solid white;
+    background:white;
+    color:#111;
+    font-weight:bold;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero button:hover{
+    background:transparent;
+    color:white;
+}
+
+.intro{
+    padding:110px 7%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.intro h2{
+    font-size:65px;
+    line-height:.9;
+    letter-spacing:-5px;
+    margin:0;
+}
+
+.intro p{
+    color:#666;
+    line-height:1.8;
+    max-width:550px;
+}
+
+.numero{
+    font-size:12px;
+    letter-spacing:4px;
+    color:#999;
+    margin-bottom:20px;
+}
+
+.frase{
+    font-size:13px;
+    color:#888;
+    letter-spacing:1px;
+}
+
+.colecao{
+    padding:90px 7%;
+    background:#e8e8e5;
+}
+
+.titulo{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:50px;
+}
+
+.titulo h2{
+    margin:0;
+    font-size:65px;
+    letter-spacing:-5px;
+}
+
+.titulo span{
+    color:#777;
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+.produtos{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:#fff;
+    overflow:hidden;
+    position:relative;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.foto{
+    height:430px;
+    overflow:hidden;
+    background:#ddd;
+}
+
+.foto img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    filter:grayscale(15%);
+    transition:.7s;
+}
+
+.card:hover .foto img{
+    transform:scale(1.06);
+    filter:grayscale(0);
+}
+
+.tag{
+    position:absolute;
+    top:20px;
+    left:20px;
+    padding:8px 12px;
+    background:#111;
+    color:white;
+    font-size:10px;
+    letter-spacing:2px;
+    z-index:2;
+}
+
+.card-body{
+    padding:28px;
+}
+
+.card-body h3{
+    font-size:27px;
+    margin:0 0 8px;
+    letter-spacing:-1px;
+}
+
+.card-body p{
+    color:#777;
+    font-size:13px;
+    line-height:1.6;
+    min-height:45px;
+}
+
+label{
+    display:block;
+    margin-top:20px;
+    margin-bottom:7px;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:#777;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    background:#fafafa;
+    color:#111;
+    outline:none;
+    cursor:text;
+}
+
+input:focus{
+    border-color:#111;
+    background:white;
+}
+
+.acoes{
+    text-align:center;
+    padding:60px 0;
+}
+
+.btn{
+    border:1px solid #111;
+    background:#111;
+    color:white;
+    padding:16px 28px;
+    cursor:pointer;
+    font-weight:bold;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:white;
+    color:#111;
+}
+
+.btn-limpar{
+    background:white;
+    color:#111;
+    margin-left:8px;
+}
+
+.btn-limpar:hover{
+    background:#111;
+    color:white;
+}
+
+.resultado{
+    max-width:1100px;
+    margin:0 auto 100px;
+    padding:45px;
+    background:white;
+}
+
+.resultado-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #ddd;
+    padding-bottom:25px;
+}
+
+.resultado h2{
+    font-size:35px;
+    margin:0;
+    letter-spacing:-2px;
+}
+
+.resultado p{
+    color:#888;
+}
+
+#lista{
+    padding-left:25px;
+}
+
+#lista li{
+    padding:20px 5px;
+    border-bottom:1px solid #eee;
+    font-size:18px;
+    animation:entrada .5s ease;
+}
+
+#lista li:first-child{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.segredo{
+    padding:110px 20px;
+    background:#111;
+    color:white;
+    text-align:center;
+}
+
+.segredo small{
+    color:#777;
+    letter-spacing:5px;
+}
+
+.segredo h2{
+    font-size:60px;
+    letter-spacing:-4px;
+    margin:20px 0;
+}
+
+.segredo button{
+    padding:15px 25px;
+    border:1px solid #777;
+    background:transparent;
+    color:white;
+    cursor:pointer;
+    letter-spacing:2px;
+    transition:.3s;
+}
+
+.segredo button:hover{
+    background:white;
+    color:#111;
+}
+
+.roleta-area{
+    display:none;
+    padding:80px 20px;
+    background:#0b0b0b;
+    color:white;
+    text-align:center;
+}
+
+.roleta-area h2{
+    font-size:45px;
+    letter-spacing:-3px;
+}
+
+.roleta-area p{
+    color:#888;
+}
+
+.wheel{
+    width:350px;
+    height:350px;
+    margin:50px auto;
+    position:relative;
+}
+
+.ponteiro{
+    position:absolute;
+    z-index:10;
+    left:50%;
+    top:-18px;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-top:45px solid #fff;
+}
+
+.roleta{
+    width:330px;
+    height:330px;
+    position:absolute;
+    left:10px;
+    top:10px;
+    border-radius:50%;
+    border:7px solid white;
+
+    background:
+        conic-gradient(
+            from -30deg,
+            #151515 0deg 60deg,
+            #777 60deg 120deg,
+            #222 120deg 180deg,
+            #999 180deg 240deg,
+            #111 240deg 300deg,
+            #555 300deg 360deg
+        );
+
+    transition:transform 4.5s cubic-bezier(.12,.8,.15,1);
+
+    box-shadow:
+        0 0 0 2px #555,
+        0 20px 60px #000;
+}
+
+.fatia{
+    position:absolute;
+    width:90px;
+    left:50%;
+    top:50%;
+    margin-left:-45px;
+    margin-top:-10px;
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
+    color:white;
+    transform-origin:45px 10px;
+}
+
+.f1{
+    transform:rotate(0deg) translateY(-108px);
+}
+
+.f2{
+    transform:rotate(60deg) translateY(-108px) rotate(-60deg);
+}
+
+.f3{
+    transform:rotate(120deg) translateY(-108px) rotate(-120deg);
+}
+
+.f4{
+    transform:rotate(180deg) translateY(-108px) rotate(-180deg);
+}
+
+.f5{
+    transform:rotate(240deg) translateY(-108px) rotate(-240deg);
+}
+
+.f6{
+    transform:rotate(300deg) translateY(-108px) rotate(-300deg);
+}
+
+.centro{
+    position:absolute;
+    width:65px;
+    height:65px;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:#111;
+    border:4px solid white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    z-index:5;
+}
+
+.girar{
+    padding:17px 35px;
+    border:1px solid white;
+    background:white;
+    color:#111;
+    font-weight:bold;
+    cursor:pointer;
+    letter-spacing:2px;
+}
+
+.girar:hover{
+    background:#111;
+    color:white;
+}
+
+#girar:disabled{
+    opacity:.4;
+}
+
+#premio{
+    min-height:45px;
+    color:white;
+}
+
+footer{
+    padding:60px 20px;
+    background:#050505;
+    color:#666;
+    text-align:center;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+@keyframes entrada{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@media(max-width:800px){
+
+    header{
+        height:650px;
+    }
+
+    nav{
+        padding:25px;
+    }
+
+    nav div:last-child{
+        display:none;
+    }
+
+    .hero{
+        left:7%;
+        right:7%;
+    }
+
+    .hero h1{
+        font-size:65px;
+        letter-spacing:-5px;
+    }
+
+    .intro{
+        grid-template-columns:1fr;
+        gap:35px;
+    }
+
+    .intro h2{
+        font-size:50px;
+    }
+
+    .titulo{
+        display:block;
+    }
+
+    .titulo h2{
+        font-size:50px;
+        margin-bottom:15px;
+    }
+
+    .produtos{
+        grid-template-columns:1fr;
+    }
+
+    .foto{
+        height:380px;
+    }
+
+    .resultado{
+        margin-left:20px;
+        margin-right:20px;
+    }
+
+    .wheel{
+        transform:scale(.82);
+        margin-top:30px;
+        margin-bottom:20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<nav>
+
+<div class="logo">
+NOIRÉ
+</div>
+
+<div>
+
+<a href="#inicio">
+Maison
+</a>
+
+<a href="#colecao">
+Parfums
+</a>
+
+<a href="#ranking">
+Collection
+</a>
+
+</div>
+
+</nav>
+
+
+<div class="hero" id="inicio">
+
+<small>
+PARFUMS • PARIS • 2026
+</small>
+
+<h1>
+NOTHING<br>
+ORDINARY.
+</h1>
+
+<p>
+Uma coleção de fragrâncias criada para quem
+não precisa levantar a voz para ser percebido.
+</p>
+
+<button onclick="document.getElementById('colecao').scrollIntoView()">
+EXPLORAR COLEÇÃO
+</button>
+
+</div>
+
+</header>
+
+
+<section class="intro">
+
+<div>
+
+<div class="numero">
+01 / THE HOUSE
+</div>
+
+<h2>
+O LUXO<br>
+NÃO PEDE<br>
+LICENÇA.
+</h2>
+
+</div>
+
+<div>
+
+<p>
+NOIRÉ é uma maison fictícia de perfumaria contemporânea.
+Fragrâncias intensas, frascos escultóricos e uma estética
+que mistura silêncio, arquitetura e atitude.
+</p>
+
+<p class="frase">
+"Não é sobre chamar atenção.
+É sobre ser impossível de ignorar."
+</p>
+
+</div>
+
+</section>
+
+
+<section class="colecao" id="colecao">
+
+<div class="titulo">
+
+<div>
+
+<div class="numero">
+02 / COLLECTION
+</div>
+
+<h2>
+PARFUMS.
+</h2>
+
+</div>
+
+<span>
+EAU DE PARFUM<br>
+COLLECTION 01
+</span>
+
+</div>
+
+
+<div class="produtos">
+
+
+<div class="card">
+
+<div class="tag">
+01 — SIGNATURE
+</div>
+
+<div class="foto">
+
+<img
+src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1000&q=90"
+alt="Perfume de luxo">
+
+</div>
+
+<div class="card-body">
+
+<h3>
+NOIR 01
+</h3>
+
+<p>
+Íris, âmbar e madeira escura.
+Elegante sem fazer esforço.
+</p>
+
+<label>
+Nome do perfume
+</label>
+
+<input
+id="nome1"
+type="text"
+placeholder="Ex: Noir 01">
+
+<label>
+Preço
+</label>
+
+<input
+id="preco1"
+type="number"
+step="0.01"
+placeholder="Ex: 890.00">
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="tag">
+02 — ICON
+</div>
+
+<div class="foto">
+
+<img
+src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1000&q=90"
+alt="Frasco de perfume">
+
+</div>
+
+<div class="card-body">
+
+<h3>
+ÉCLAT 67
+</h3>
+
+<p>
+Bergamota, couro e vetiver.
+Frio, preciso e completamente desnecessário.
+</p>
+
+<label>
+Nome do perfume
+</label>
+
+<input
+id="nome2"
+type="text"
+placeholder="Ex: Éclat 67">
+
+<label>
+Preço
+</label>
+
+<input
+id="preco2"
+type="number"
+step="0.01"
+placeholder="Ex: 1290.00">
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="tag">
+03 — PRIVATE
+</div>
+
+<div class="foto">
+
+<img
+src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=1000&q=90"
+alt="Perfume premium">
+
+</div>
+
+<div class="card-body">
+
+<h3>
+ABSOLU
+</h3>
+
+<p>
+Baunilha, oud e almíscar.
+O tipo de perfume que entra na sala antes de você.
+</p>
+
+<label>
+Nome do perfume
+</label>
+
+<input
+id="nome3"
+type="text"
+placeholder="Ex: Absolu">
+
+<label>
+Preço
+</label>
+
+<input
+id="preco3"
+type="number"
+step="0.01"
+placeholder="Ex: 1890.00">
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="acoes">
+
+<button
+class="btn"
+onclick="listar()">
+
+ORGANIZAR POR PREÇO
+
+</button>
+
+<button
+class="btn btn-limpar"
+onclick="limpar()">
+
+LIMPAR
+
+</button>
+
+</div>
+
+
+<div class="resultado" id="ranking">
+
+<div class="resultado-top">
+
+<div>
+
+<div class="numero">
+03 / THE LIST
+</div>
+
+<h2>
+PRICE EDITION
+</h2>
+
+</div>
+
+<div>
+NOIRÉ / 01
+</div>
+
+</div>
+
+<p>
+A coleção organizada do maior para o menor preço.
+</p>
+
+<ol id="lista"></ol>
+
+</div>
+
+</section>
+
+
+<section class="segredo">
+
+<small>
+PRIVATE ACCESS
+</small>
+
+<h2>
+VOCÊ ENCONTROU<br>
+A ÁREA PRIVADA.
+</h2>
+
+<p>
+Nem todo mundo deveria saber que esse botão existe.
+</p>
+
+<button onclick="abrirRoleta()">
+ACESSAR PRIVATE SALE
+</button>
+
+</section>
+
+
+<section class="roleta-area" id="roleta">
+
+<small>
+NOIRÉ / PRIVATE SALE
+</small>
+
+<h2>
+THE LAST DISCOUNT.
+</h2>
+
+<p>
+Uma única tentativa.
+Escolha bem o seu destino.
+</p>
+
+
+<div class="wheel">
+
+<div class="ponteiro"></div>
+
+<div class="roleta" id="roda">
+
+
+<div class="fatia f1">
+05% OFF
+</div>
+
+<div class="fatia f2">
+10% OFF
+</div>
+
+<div class="fatia f3">
+15% OFF
+</div>
+
+<div class="fatia f4">
+20% OFF
+</div>
+
+<div class="fatia f5">
+25% OFF
+</div>
+
+<div class="fatia f6">
+NO LUCK
+</div>
+
+
+<div class="centro">
+N
+</div>
+
+
+</div>
+
+</div>
+
+
+<button
+class="girar"
+id="girar"
+onclick="girar()">
+
+SPIN THE WHEEL
+
+</button>
+
+
+<h2 id="premio">
+YOUR DESTINY IS WAITING.
+</h2>
+
+</section>
+
+
+<footer>
+
+NOIRÉ PARFUMS
+
+<br><br>
+
+MAISON FICTÍCIA • COLLECTION 01
+
+</footer>
+
+
+<script>
+
+
+function listar(){
+
+    let produtos=[
+
+        {
+            nome:document.getElementById("nome1").value,
+            preco:Number(document.getElementById("preco1").value)
+        },
+
+        {
+            nome:document.getElementById("nome2").value,
+            preco:Number(document.getElementById("preco2").value)
+        },
+
+        {
+            nome:document.getElementById("nome3").value,
+            preco:Number(document.getElementById("preco3").value)
+        }
+
+    ];
+
+
+    produtos.sort(function(a,b){
+
+        return b.preco-a.preco;
+
+    });
+
+
+    let lista=document.getElementById("lista");
+
+    lista.innerHTML="";
+
+
+    for(let i=0;i<produtos.length;i++){
+
+        if(produtos[i].nome=="" || produtos[i].preco<=0){
+
+            continue;
+
+        }
+
+
+        let medalha;
+
+
+        if(i==0){
+
+            medalha="01";
+
+        }else if(i==1){
+
+            medalha="02";
+
+        }else{
+
+            medalha="03";
+
+        }
+
+
+        lista.innerHTML+=
+        "<li>"+
+        medalha+
+        " — "+
+        produtos[i].nome+
+        " — R$ "+
+        produtos[i].preco.toFixed(2)+
+        "</li>";
+
+    }
+
+
+    if(lista.innerHTML==""){
+
+        lista.innerHTML=
+        "<li>Adicione pelo menos um perfume.</li>";
+
+    }
+
+}
+
+
+function limpar(){
+
+    document.getElementById("nome1").value="";
+    document.getElementById("nome2").value="";
+    document.getElementById("nome3").value="";
+
+    document.getElementById("preco1").value="";
+    document.getElementById("preco2").value="";
+    document.getElementById("preco3").value="";
+
+    document.getElementById("lista").innerHTML="";
+
+}
+
+
+function abrirRoleta(){
+
+    let area=document.getElementById("roleta");
+
+    if(area.style.display=="block"){
+
+        area.style.display="none";
+
+    }else{
+
+        area.style.display="block";
+
+        area.scrollIntoView({
+            behavior:"smooth"
+        });
+
+    }
+
+}
+
+
+let girando=false;
+
+let rotacao=0;
+
+
+function girar(){
+
+    if(girando){
+
+        return;
+
+    }
+
+
+    girando=true;
+
+
+    let roda=document.getElementById("roda");
+
+    let botao=document.getElementById("girar");
+
+    let premio=document.getElementById("premio");
+
+
+    botao.disabled=true;
+
+    premio.innerText="THE WHEEL IS TURNING...";
+
+
+    let premios=[
+
+        "05% OFF",
+
+        "10% OFF",
+
+        "15% OFF",
+
+        "20% OFF",
+
+        "25% OFF",
+
+        "NO LUCK."
+
+    ];
+
+
+    let numero=Math.floor(Math.random()*6);
+
+
+    let posicao=numero*60;
+
+
+    rotacao+=2160-posicao;
+
+
+    roda.style.transform=
+    "rotate("+rotacao+"deg)";
+
+
+    setTimeout(function(){
+
+        premio.innerText=
+        "YOUR RESULT: "+
+        premios[numero];
+
+
+        botao.disabled=false;
+
+        girando=false;
+
+    },4500);
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
